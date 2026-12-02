@@ -3,7 +3,7 @@ import { isSameDay } from './dates'
 
 /*
  * The appointments on the calendar. For now they're the shows that already
- * have photos on Bairrolog (fotos/<n>/info.json); upcoming dates will join
+ * have photos on Bairrolog (src/assets/fotos/<n>/info.json); upcoming dates will join
  * them later. All of them are all-day appointments.
  */
 export const EVENTS = SHOWS.map((show) => ({
