@@ -15,6 +15,9 @@ import { FUTEBORKUT_URL } from '../apps/futeborkut/site'
 import { BAIRROLOG_URL } from '../apps/bairrolog/site'
 // XP's digital camera, for the band's photo log
 import bairrologIcon from '../assets/xp/icons/camera-2.png'
+// XP's calendar page with a globe (Data e hora), for the show dates
+import agendaIcon from '../assets/xp/icons/date-time-2.png'
+import Agenda from '../apps/agenda/Agenda'
 import internet from '../internet'
 import InternetExplorer from '../apps/internet-explorer/InternetExplorer'
 import InternetExplorerSplash from '../apps/internet-explorer/Splash'
@@ -101,6 +104,19 @@ const APPS = {
     // `url` in the window's props opens it on that page instead of the home page
     Content: (props) => <InternetExplorer site={internet} {...props} />,
   },
+  // The band's show dates, in a copy of Vista's Calendário do Windows
+  agenda: {
+    title: 'Agenda De Shows',
+    icon: agendaIcon,
+    bodyClassName: '',
+    maximizable: true,
+    // Below this the month grid gets too cramped next to the date pane
+    minWidth: 620,
+    minHeight: 480,
+    initialPosition: { x: 40, y: 12 },
+    width: 900,
+    Content: Agenda,
+  },
   notepad: {
     // Opened on a file: `fileName` and `text` come in the window's props
     title: ({ fileName = 'Sem título' }) => `${fileName} - Bloco de notas`,
@@ -185,6 +201,7 @@ function staticTitleOf(appId, props) {
 const DESKTOP_SHORTCUTS = [
   textFile({ id: 'aboutTheBand', fileName: 'Sobre a Banda', text: aboutTheBand }),
   { id: 'mediaPlayer', appId: 'mediaPlayer' },
+  { id: 'agenda', appId: 'agenda' },
   webShortcut({ id: 'bairrolog', label: 'Bairrolog', icon: bairrologIcon, url: BAIRROLOG_URL }),
   webShortcut({ id: 'futeborkut', label: 'futeborkut', icon: futeborkutIcon, url: FUTEBORKUT_URL }),
   { id: 'internetExplorer', appId: 'internetExplorer' },

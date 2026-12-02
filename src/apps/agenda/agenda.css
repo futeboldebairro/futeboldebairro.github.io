@@ -1,0 +1,461 @@
+/*
+ * Windows Vista's Calendário do Windows: Segoe UI throughout, a pale menu
+ * bar, the dark blue glossy toolbar, light grey pane headers and a plain
+ * white month grid with thin grey lines.
+ */
+
+.agenda {
+  /* The calendar's colour: Windows Calendar's default pink */
+  --calendar-color: #f4a3a3;
+  --agenda-line: #d5d9de;
+  --agenda-pane-line: #b9c3cf;
+  /* Appointments are a pale tint of the calendar's colour, outlined in a deeper one */
+  --event-fill: color-mix(in srgb, var(--calendar-color) 30%, #fff);
+  --event-border: color-mix(in srgb, var(--calendar-color) 75%, #5a2a2a);
+
+  display: flex;
+  flex-direction: column;
+  height: 600px;
+  background: #fff;
+  color: #000;
+  font: 12px 'Segoe UI', Tahoma, sans-serif;
+}
+.window-fill .agenda {
+  height: 100%;
+}
+
+.agenda button {
+  font: inherit;
+}
+
+/* --- Menu bar: Vista's is near-white, with light blue rounded highlights --- */
+
+.agenda .xp-menubar {
+  flex-shrink: 0;
+  height: 22px;
+  padding-left: 3px;
+  background: linear-gradient(#fdfeff, #f0f3f8);
+  border-bottom: 1px solid #dfe4ea;
+}
+.agenda .xp-menubar-item {
+  height: 20px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+}
+.agenda .xp-menubar-item:enabled:hover,
+.agenda .xp-menubar-item.open {
+  border-color: #a8d8f5;
+  background: linear-gradient(#f2f9fe, #d9effc);
+  color: #000;
+}
+.agenda .xp-menu {
+  padding: 2px;
+  border-color: #979797;
+  background: #f5f5f5;
+  box-shadow: 2px 2px 3px rgb(0 0 0 / 0.25);
+}
+.agenda .xp-menu-item {
+  height: 22px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+}
+.agenda .xp-menu-item:not(:disabled):hover {
+  border-color: #aeccef;
+  background: linear-gradient(#f0f6fd, #dcebfc);
+  color: #000;
+}
+.agenda .xp-menu-item:disabled {
+  color: #a0a0a0;
+}
+.agenda .xp-menu-separator {
+  margin: 3px 2px 3px 26px;
+  background: #e0e0e0;
+}
+
+/* --- Toolbar: dark navy glass, white labels --- */
+
+.agenda-toolbar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 1px;
+  height: 29px;
+  padding: 0 4px;
+  background: linear-gradient(#4a77ad 0%, #2a5a95 48%, #1c4782 50%, #173e74 100%);
+  border-top: 1px solid #6c93c3;
+  border-bottom: 1px solid #0c2850;
+  color: #fff;
+}
+
+.agenda-toolbar-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 23px;
+  padding: 0 5px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  white-space: nowrap;
+  color: #fff;
+}
+.agenda-toolbar-button:enabled:hover,
+.agenda-toolbar-button.open {
+  border-color: rgb(255 255 255 / 0.45);
+  background: linear-gradient(rgb(255 255 255 / 0.32), rgb(255 255 255 / 0.12) 50%, rgb(255 255 255 / 0.05) 51%, rgb(255 255 255 / 0.18));
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.25);
+}
+.agenda-toolbar-button:enabled:active {
+  background: rgb(0 0 0 / 0.2);
+}
+/* Greyed out: faded label and a washed-out icon */
+.agenda-toolbar-button:disabled {
+  color: rgb(255 255 255 / 0.45);
+}
+.agenda-toolbar-button:disabled svg {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+.agenda-search.disabled {
+  opacity: 0.6;
+}
+.agenda-toolbar-button svg {
+  flex-shrink: 0;
+}
+/* The drop-down menu from "Modo de Exibição" opens under the toolbar, in front of the panes */
+.agenda-toolbar .xp-menu {
+  top: calc(100% + 3px);
+  color: #000;
+}
+
+/* A small down-pointing triangle, as on the colour picker and search box */
+.agenda-dropdown-arrow {
+  width: 0;
+  height: 0;
+  border-width: 4px 3.5px 0;
+  border-style: solid;
+  border-color: #000 transparent transparent;
+}
+.agenda-dropdown-arrow.light {
+  margin-left: 2px;
+  border-top-color: #fff;
+}
+
+/* Vista's rounded search box at the right end of the toolbar */
+.agenda-search {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  width: 230px;
+  height: 21px;
+  margin-left: auto;
+  padding: 0 5px 0 0;
+  border: 1px solid #0f2e57;
+  border-radius: 2px;
+  background: linear-gradient(#f4f7fb, #fff 40%);
+  box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.15);
+}
+.agenda-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 5px;
+  border: 0;
+  background: transparent;
+  color: #000;
+  font: italic 12px 'Segoe UI', Tahoma, sans-serif;
+  outline: none;
+}
+.agenda-search input:focus {
+  font-style: normal;
+}
+.agenda-search input::placeholder {
+  color: #6d6d6d;
+}
+.agenda-search input::-webkit-search-cancel-button {
+  display: none;
+}
+.agenda-search-divider {
+  width: 1px;
+  height: 15px;
+  margin: 0 2px;
+  background: #c9d3df;
+}
+
+/* --- The three columns --- */
+
+.agenda-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.agenda-pane {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  min-height: 0;
+  background: #fff;
+}
+.agenda-navigation {
+  width: 200px;
+  border-right: 1px solid var(--agenda-pane-line);
+}
+/* "Data", "Calendários" */
+.agenda-pane-header {
+  flex-shrink: 0;
+  height: 23px;
+  padding: 0 8px;
+  border-top: 1px solid #fff;
+  border-bottom: 1px solid #c6ced8;
+  background: linear-gradient(#f7f8fa, #e7eaee);
+  color: #1a1a1a;
+  font-size: 13px;
+  line-height: 21px;
+}
+/* The headers further down the left pane also separate it from the section above */
+.agenda-navigation .agenda-pane-header:not(:first-child) {
+  border-top-color: #c6ced8;
+}
+
+/* --- Mini calendar --- */
+
+.agenda-mini {
+  flex-shrink: 0;
+  padding: 6px 8px 8px;
+}
+.agenda-mini-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 18px;
+  margin-bottom: 2px;
+}
+.agenda-mini-title {
+  font-size: 12px;
+}
+.agenda-mini-arrow {
+  width: 16px;
+  height: 16px;
+  position: relative;
+}
+.agenda-mini-arrow::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  border-style: solid;
+}
+.agenda-mini-arrow.previous::before {
+  left: 5px;
+  border-width: 4px 5px 4px 0;
+  border-color: transparent #000 transparent transparent;
+}
+.agenda-mini-arrow.next::before {
+  right: 5px;
+  border-width: 4px 0 4px 5px;
+  border-color: transparent transparent transparent #000;
+}
+.agenda-mini-arrow:hover::before {
+  opacity: 0.6;
+}
+
+.agenda-mini-grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.agenda-mini-grid th {
+  height: 16px;
+  font-weight: normal;
+  color: #000;
+}
+.agenda-mini-grid td {
+  padding: 0;
+  text-align: center;
+}
+.agenda-mini-grid button {
+  width: 22px;
+  height: 16px;
+  border: 1px solid transparent;
+  color: #000;
+  line-height: 14px;
+}
+.agenda-mini-grid button:hover {
+  border-color: #a8d8f5;
+  background: #e9f5fd;
+}
+.agenda-mini-grid button.other-month {
+  color: #8d8d8d;
+}
+.agenda-mini-grid button.has-events {
+  font-weight: bold;
+}
+.agenda-mini-grid button.selected {
+  border: 1px dotted #000;
+  background: #dcebfc;
+}
+.agenda-mini-grid button.today {
+  border: 1px solid #000;
+}
+
+/* --- Calendars list --- */
+
+.agenda-list {
+  padding: 4px 8px;
+}
+.agenda-calendars {
+  flex: 1;
+}
+.agenda-list-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 4px 0 2px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  white-space: nowrap;
+  cursor: default;
+}
+.agenda-list-item input {
+  margin: 0 2px 0 0;
+}
+
+/* --- Month view --- */
+
+.agenda-main {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  container-type: inline-size;
+}
+.agenda-main.hide-events .agenda-event {
+  visibility: hidden;
+}
+
+.agenda-month {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+.agenda-month-title {
+  flex-shrink: 0;
+  height: 23px;
+  border-bottom: 1px solid var(--agenda-line);
+  font-size: 14px;
+  line-height: 22px;
+  text-align: center;
+}
+
+.agenda-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--agenda-line);
+}
+.agenda-weekday {
+  height: 24px;
+  overflow: hidden;
+  border-left: 1px solid var(--agenda-line);
+  font-size: 15px;
+  line-height: 23px;
+  text-align: center;
+  white-space: nowrap;
+}
+.agenda-weekday:first-child {
+  border-left: 0;
+}
+/* Full weekday names need about 100px a column ("segunda-feira") */
+.agenda-weekday .full {
+  display: none;
+}
+@container (min-width: 700px) {
+  .agenda-weekday .full {
+    display: inline;
+  }
+  .agenda-weekday .short {
+    display: none;
+  }
+}
+
+.agenda-weeks {
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+.agenda-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  min-height: 0;
+  border-bottom: 1px solid var(--agenda-line);
+}
+.agenda-week:last-child {
+  border-bottom: 0;
+}
+
+.agenda-day {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  min-height: 0;
+  padding: 1px 3px 2px;
+  overflow: hidden;
+  border-left: 1px solid var(--agenda-line);
+  /* The selection border is drawn inside, so it doesn't shift the grid */
+  outline-offset: -2px;
+}
+.agenda-day:first-child {
+  border-left: 0;
+}
+.agenda-day.other-month {
+  background: #efefef;
+}
+.agenda-day.selected {
+  outline: 2px solid #3d8ee0;
+}
+
+.agenda-day-number {
+  align-self: flex-end;
+  min-width: 18px;
+  padding: 0 2px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  line-height: 14px;
+  text-align: right;
+}
+.agenda-day-number.today {
+  border-color: #c4161c;
+}
+
+/* An all-day appointment: a full-width bar in the calendar's colour */
+.agenda-event {
+  flex-shrink: 0;
+  width: 100%;
+  height: 19px;
+  padding: 0 5px;
+  overflow: hidden;
+  border: 1px solid var(--event-border);
+  background: var(--event-fill);
+  font-size: 12px;
+  line-height: 17px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.agenda-event.selected {
+  border-color: #000;
+  box-shadow: inset 0 0 0 1px var(--event-border);
+}
+
+/* --- Phones: only the month, with the toolbar's icons --- */
+
+.is-mobile .agenda .xp-menubar,
+.is-mobile .agenda-navigation,
+.is-mobile .agenda-search,
+.is-mobile .agenda-toolbar-label {
+  display: none;
+}
